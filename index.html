@@ -1,0 +1,829 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ConfraCom Cara de Leão | Ministério de Comunicação</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              dark: '#090D16',
+              card: '#111827',
+              cardSoft: '#161F33',
+              amber: '#F59E0B',
+              flame: '#EA580C',
+              gold: '#FBBF24',
+              crimson: '#DC2626',
+              teal: '#14B8A6',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Configurações gerais e animações suaves */
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #090D16;
+      color: #F8FAFC;
+      overflow-x: hidden;
+    }
+
+    /* Fundo sutil de grade técnica + brilho quente remetendo a som, live e chama */
+    .bg-studio-grid {
+      background-image:
+        radial-gradient(circle at 50% 0%, rgba(234, 88, 12, 0.22), transparent 55%),
+        radial-gradient(circle at 85% 20%, rgba(245, 158, 11, 0.14), transparent 45%),
+        linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 32px 32px, 32px 32px;
+    }
+
+    /* Animação de entrada ao rolar */
+    .reveal-item {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal-item.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Flutuação suave para elementos visuais */
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-7px); }
+    }
+
+    .animate-float-slow {
+      animation: floatSlow 4.2s ease-in-out infinite;
+    }
+
+    /* Pulso suave do indicador ao vivo / data */
+    @keyframes pulseGlow {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.45); }
+      50% { box-shadow: 0 0 0 10px rgba(245, 158, 11, 0); }
+    }
+
+    .pulse-glow {
+      animation: pulseGlow 2.4s infinite;
+    }
+
+    /* Transição suave do conteúdo sanfona (accordion) */
+    .accordion-panel {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .accordion-item[data-open="true"] .accordion-panel {
+      grid-template-rows: 1fr;
+    }
+
+    .accordion-inner {
+      overflow: hidden;
+    }
+
+    .accordion-chevron {
+      transition: transform 0.3s ease;
+    }
+
+    .accordion-item[data-open="true"] .accordion-chevron {
+      transform: rotate(180deg);
+    }
+
+    /* Texto original preservado integralmente com quebra de linha natural */
+    .exact-copy {
+      white-space: pre-line;
+    }
+  </style>
+</head>
+<body class="bg-studio-grid min-h-screen selection:bg-amber-500/30 selection:text-amber-200">
+
+  <!-- Barra superior de progresso de leitura -->
+  <div class="fixed top-0 left-0 right-0 z-50 h-1 bg-white/5">
+    <div id="scroll-progress" class="h-full w-0 bg-gradient-to-r from-red-600 via-orange-500 to-amber-400 transition-all duration-150"></div>
+  </div>
+
+  <!-- Navegação rápida leve para celular e desktop -->
+  <header class="sticky top-1 z-40 mx-auto max-w-4xl px-3 sm:px-6 pt-3">
+    <nav class="flex items-center justify-between gap-2 rounded-2xl border border-white/10 bg-slate-950/80 px-3.5 py-2.5 backdrop-blur-xl shadow-lg">
+      <a href="#topo" class="flex items-center gap-2.5 min-w-0">
+        <!-- Mini emblema SVG da ConfraCom Cara de Leão -->
+        <svg class="w-8 h-8 shrink-0" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <circle cx="32" cy="32" r="29" fill="#111827" stroke="url(#navGrad)" stroke-width="2.5"/>
+          <!-- Chama estilizada -->
+          <path d="M35 12C35 12 42 18 40 26C43 24 45 21 45 21C45 21 48 29 41 35C36 39 29 36 29 29C29 23 35 19 35 12Z" fill="url(#flameGrad)"/>
+          <!-- Silhueta estilizada do Leão -->
+          <path d="M18 39C16 34 18 27 23 24C21 28 22 32 25 34C27 31 31 30 35 32C39 34 42 39 40 44C38 48 32 50 26 49C22 48 19 44 18 39Z" fill="#F8FAFC"/>
+          <circle cx="24" cy="32" r="1.6" fill="#090D16"/>
+          <defs>
+            <linearGradient id="navGrad" x1="4" y1="4" x2="60" y2="60" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#FBBF24"/>
+              <stop offset="0.5" stop-color="#EA580C"/>
+              <stop offset="1" stop-color="#DC2626"/>
+            </linearGradient>
+            <linearGradient id="flameGrad" x1="30" y1="12" x2="43" y2="36" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#FDE047"/>
+              <stop offset="0.55" stop-color="#F97316"/>
+              <stop offset="1" stop-color="#DC2626"/>
+            </linearGradient>
+          </defs>
+        </svg>
+        <div class="truncate">
+          <span class="block text-xs sm:text-sm font-extrabold tracking-tight text-white truncate">ConfraCom Cara de Leão</span>
+          <span class="block text-[10px] sm:text-[11px] text-amber-300/90 font-medium truncate">Time de Comunicação • PVN Recreio</span>
+        </div>
+      </a>
+
+      <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+        <a href="#convite" class="rounded-xl px-2.5 py-1.5 text-xs font-semibold text-slate-200 hover:bg-white/10 transition">Convite</a>
+        <a href="#orientacoes-2027" class="rounded-xl px-2.5 py-1.5 text-xs font-semibold text-slate-200 hover:bg-white/10 transition">2027</a>
+        <a href="#assinatura" class="rounded-xl bg-gradient-to-r from-orange-500 to-amber-500 px-3 py-1.5 text-xs font-bold text-slate-950 hover:brightness-110 transition shadow">19/12</a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="topo" class="mx-auto max-w-4xl px-3 sm:px-6 pt-6 pb-20 space-y-8">
+
+    <!-- HERO / LOGO CONFRACOM CARA DE LEÃO + CHAMADA -->
+    <section class="reveal-item relative overflow-hidden rounded-3xl border border-amber-400/20 bg-gradient-to-b from-slate-900/95 via-slate-900/85 to-slate-950/95 p-5 sm:p-8 md:p-10 shadow-2xl">
+      <!-- Elementos decorativos de fundo -->
+      <div class="pointer-events-none absolute -top-24 -right-24 h-64 w-64 rounded-full bg-orange-500/15 blur-3xl"></div>
+      <div class="pointer-events-none absolute -bottom-24 -left-24 h-64 w-64 rounded-full bg-red-600/15 blur-3xl"></div>
+
+      <div class="relative z-10 flex flex-col items-center text-center">
+        <!-- Badge de data e horário -->
+        <div class="inline-flex flex-wrap items-center justify-center gap-2 rounded-full border border-amber-400/35 bg-amber-500/10 px-4 py-1.5 text-xs sm:text-sm font-semibold text-amber-300 pulse-glow mb-6">
+          <span>📅 19/12/2026</span>
+          <span class="text-amber-500/60">•</span>
+          <span>⏰ A partir das 17hs</span>
+          <span class="text-amber-500/60">•</span>
+          <span>🏛️ Igreja Cara de Leão do Recreio</span>
+        </div>
+
+        <!-- Logo Criada para ConfraCom Cara de Leão + Espaço para Logo Oficial PVN -->
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-5 sm:gap-7 mb-6">
+          <!-- Emblema principal da ConfraCom Cara de Leão -->
+          <div class="animate-float-slow flex flex-col items-center">
+            <div class="relative flex h-28 w-28 sm:h-32 sm:w-32 items-center justify-center rounded-3xl border-2 border-amber-400/50 bg-slate-950 shadow-xl shadow-orange-950/50 p-2">
+              <img
+				src="logo-confracom.jpg"
+				alt="Logo ConfraCom Cara de Leão"
+				class="h-full w-full rounded-2xl object-cover"
+				/>
+            </div>
+            <span class="mt-2 text-[11px] font-bold uppercase tracking-widest text-amber-300">ConfraCom</span>
+          </div>
+
+          <!-- Cartão de composição com o logotipo Projeto Vida Nova -->
+          <div class="w-full sm:w-64 rounded-2xl border border-white/10 bg-white/[0.03] p-4 text-left backdrop-blur-sm">
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Ministério de Comunicação</span>
+              <span class="rounded-md bg-orange-500/15 px-2 py-0.5 text-[10px] font-bold text-orange-300">TIME</span>
+            </div>
+            <div class="flex items-center gap-3 rounded-xl border border-dashed border-white/15 bg-slate-950/60 p-2.5">
+              <!-- Se o arquivo local Logo_PVN_semfundo (1).png estiver acessível, exibe; caso contrário, mostra emblema PVN -->
+              <img
+                src="Logo_PVN_semfundo (1).png"
+                alt="Projeto Vida Nova"
+                class="h-10 w-auto max-w-[130px] object-contain"
+                onerror="this.style.display='none'; document.getElementById('pvn-fallback').classList.remove('hidden');"
+              />
+              <div id="pvn-fallback" class="hidden flex items-center gap-2">
+                <span class="text-lg font-black tracking-wider text-orange-400">PROJETO VIDA NOVA</span>
+              </div>
+            </div>
+            <p class="mt-2.5 text-xs text-slate-300 leading-relaxed">
+              Divulgação do Evangelho através das mídias, unidos em um só Time no <strong class="text-white">Tempo de Avançar</strong>.
+            </p>
+          </div>
+        </div>
+
+        <h1 class="text-3xl sm:text-5xl font-black tracking-tight text-white leading-tight">
+          ConfraCom <span class="bg-gradient-to-r from-amber-300 via-orange-400 to-red-500 bg-clip-text text-transparent">Cara de Leão</span>
+        </h1>
+
+        <p class="mt-3 max-w-2xl text-sm sm:text-base text-slate-300 leading-relaxed">
+          Comunhão, alinhamento, oração, descontração, Amigo-Chocolate e aquele combo de pizzas da Piaui para celebrar com o nosso Time e familiares!
+        </p>
+
+        <!-- Contador regressivo até 19/12/2026 às 17h -->
+        <div id="countdown-box" class="mt-6 grid grid-cols-4 gap-2 sm:gap-3 w-full max-w-md">
+          <div class="rounded-2xl border border-white/10 bg-slate-950/80 p-2.5 sm:p-3">
+            <div id="cd-days" class="text-xl sm:text-2xl font-black text-amber-400">--</div>
+            <div class="text-[10px] sm:text-xs uppercase tracking-wider text-slate-400 font-semibold">Dias</div>
+          </div>
+          <div class="rounded-2xl border border-white/10 bg-slate-950/80 p-2.5 sm:p-3">
+            <div id="cd-hours" class="text-xl sm:text-2xl font-black text-orange-400">--</div>
+            <div class="text-[10px] sm:text-xs uppercase tracking-wider text-slate-400 font-semibold">Horas</div>
+          </div>
+          <div class="rounded-2xl border border-white/10 bg-slate-950/80 p-2.5 sm:p-3">
+            <div id="cd-mins" class="text-xl sm:text-2xl font-black text-amber-300">--</div>
+            <div class="text-[10px] sm:text-xs uppercase tracking-wider text-slate-400 font-semibold">Min</div>
+          </div>
+          <div class="rounded-2xl border border-white/10 bg-slate-950/80 p-2.5 sm:p-3">
+            <div id="cd-secs" class="text-xl sm:text-2xl font-black text-red-400">--</div>
+            <div class="text-[10px] sm:text-xs uppercase tracking-wider text-slate-400 font-semibold">Seg</div>
+          </div>
+        </div>
+        <p id="countdown-caption" class="mt-2.5 text-xs text-amber-200/80 font-medium"></p>
+
+        <!-- Highlights rápidos da confraternização -->
+        <div class="mt-7 grid grid-cols-2 sm:grid-cols-4 gap-2.5 w-full text-left">
+          <div class="rounded-2xl border border-white/10 bg-white/[0.03] p-3 hover:border-amber-400/35 transition">
+            <span class="text-lg">🤝🙏</span>
+            <p class="mt-1 text-xs font-bold text-white">Comunhão & Oração</p>
+            <p class="text-[11px] text-slate-400">Alinhamento e descontração</p>
+          </div>
+          <div class="rounded-2xl border border-white/10 bg-white/[0.03] p-3 hover:border-amber-400/35 transition">
+            <span class="text-lg">🍫🎁</span>
+            <p class="mt-1 text-xs font-bold text-white">Amigo-Chocolate</p>
+            <p class="text-[11px] text-slate-400">Troca de chocolates</p>
+          </div>
+          <div class="rounded-2xl border border-white/10 bg-white/[0.03] p-3 hover:border-amber-400/35 transition">
+            <span class="text-lg">🍕🥤</span>
+            <p class="mt-1 text-xs font-bold text-white">Pizzas da Piaui</p>
+            <p class="text-[11px] text-slate-400">Rateio: 2 pizzas + 1 bebida</p>
+          </div>
+          <div class="rounded-2xl border border-white/10 bg-white/[0.03] p-3 hover:border-amber-400/35 transition">
+            <span class="text-lg">👨‍👩‍👧‍👦✨</span>
+            <p class="mt-1 text-xs font-bold text-white">Time & Família</p>
+            <p class="text-[11px] text-slate-400">Prato doce/salgado liberado</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONVITE OFICIAL (TEXTO BASE INTEGRAL PRESERVADO) -->
+    <section id="convite" class="reveal-item rounded-3xl border border-white/10 bg-slate-900/85 p-5 sm:p-8 shadow-xl">
+      <div class="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-white/10">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-widest text-amber-400">Convite Oficial</span>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-white mt-0.5">Participe com o Time e sua família</h2>
+        </div>
+        <button
+          type="button"
+          id="copy-invite-btn"
+          class="inline-flex items-center gap-1.5 rounded-xl border border-amber-400/30 bg-amber-500/10 px-3 py-2 text-xs font-bold text-amber-300 hover:bg-amber-500/20 active:scale-95 transition"
+        >
+          <span>📋</span>
+          <span id="copy-invite-label">Copiar texto do convite</span>
+        </button>
+      </div>
+
+      <!-- Texto base da convocação preservado palavra por palavra -->
+      <div id="invite-original-text" class="exact-copy mt-5 rounded-2xl border border-white/5 bg-slate-950/60 p-4 sm:p-6 text-sm sm:text-base leading-relaxed text-slate-200 space-y-4">Nossa confraternização (ConfraCom Cara de Leão) está chegando!
+
+E será no dia 19/12, com início às 17hs, na nossa igreja. O evento será aberto a todo o Time de Comunicação e seus familiares.
+
+Será o nosso momento de comunhão, alinhamento, oração e descontração. Teremos também o nosso Amigo-Chocolate, onde trocaremos chocolates de presente de fim de ano.
+
+A ideia é fazermos um rateio e pedirmos o combo de pizzas da Piaui, que vem com 2 pizzas e 1 bebida cada (mas se você tiver uma vontade muito grande de trazer um prato doce ou salgado, deixa Deus te usar! rs).</div>
+
+      <!-- Feedback visual não intrusivo (sem alert) -->
+      <div id="toast-msg" class="hidden mt-3 rounded-xl border border-emerald-500/30 bg-emerald-500/10 px-3.5 py-2 text-xs font-semibold text-emerald-300"></div>
+    </section>
+
+    <!-- ORIENTAÇÕES PARA 2027 (SANFONA + CHECKLISTS INTERATIVOS + TEXTO 100% FIEL) -->
+    <section id="orientacoes-2027" class="reveal-item space-y-5">
+      <div class="rounded-3xl border border-orange-500/25 bg-gradient-to-r from-slate-900 via-slate-900 to-orange-950/30 p-5 sm:p-7">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+          <div>
+            <span class="inline-block rounded-lg bg-orange-500/15 px-2.5 py-1 text-[11px] font-extrabold uppercase tracking-wider text-orange-300">
+              Direcionamento do Time • 2027
+            </span>
+            <!-- Texto introdutório original preservado -->
+            <p class="exact-copy mt-3 text-sm sm:text-base font-semibold text-white leading-relaxed">Segue algumas orientações a todo o Time da Comunicação para 2027, que percebemos a necessidade durante esse ano:</p>
+          </div>
+
+          <div class="flex items-center gap-2 shrink-0">
+            <button
+              type="button"
+              id="expand-all-btn"
+              class="rounded-xl border border-white/15 bg-white/5 px-3 py-2 text-xs font-bold text-slate-200 hover:bg-white/10 transition"
+            >
+              Abrir todos
+            </button>
+            <button
+              type="button"
+              id="collapse-all-btn"
+              class="rounded-xl border border-white/15 bg-white/5 px-3 py-2 text-xs font-bold text-slate-200 hover:bg-white/10 transition"
+            >
+              Recolher todos
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 1. ORGANIZAÇÃO DO AMBIENTE DE SERVIÇO -->
+      <article class="accordion-item reveal-item rounded-3xl border border-white/10 bg-slate-900/90 overflow-hidden shadow-lg" data-open="true">
+        <button type="button" class="accordion-trigger w-full flex items-center justify-between gap-4 p-5 sm:p-6 text-left hover:bg-white/[0.02] transition">
+          <div class="flex items-start sm:items-center gap-3.5 min-w-0">
+            <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-amber-500/15 text-xl border border-amber-400/25">
+              🧹🎛️
+            </div>
+            <div class="min-w-0">
+              <span class="text-[11px] font-bold uppercase tracking-wider text-amber-400">Orientação 01 • House Mix & Live Mix</span>
+              <h3 class="text-base sm:text-lg font-extrabold text-white mt-0.5">Organização do ambiente de serviço (House Mix e Live Mix)</h3>
+            </div>
+          </div>
+          <span class="accordion-chevron text-slate-400 text-lg shrink-0">⌄</span>
+        </button>
+
+        <div class="accordion-panel">
+          <div class="accordion-inner">
+            <div class="px-5 sm:px-6 pb-6 pt-1 border-t border-white/5 space-y-4">
+              <!-- Regra leve visual para o Time -->
+              <div class="grid grid-cols-1 sm:grid-cols-5 gap-2 pt-3">
+                <div class="rounded-xl bg-slate-950/70 border border-white/5 p-2.5 text-xs">
+                  <span class="font-bold text-amber-300">1. Sujo</span>
+                  <p class="text-slate-300 mt-0.5">Limpe.</p>
+                </div>
+                <div class="rounded-xl bg-slate-950/70 border border-white/5 p-2.5 text-xs">
+                  <span class="font-bold text-amber-300">2. Desorganizado</span>
+                  <p class="text-slate-300 mt-0.5">Organize.</p>
+                </div>
+                <div class="rounded-xl bg-slate-950/70 border border-white/5 p-2.5 text-xs">
+                  <span class="font-bold text-amber-300">3. Fora do lugar</span>
+                  <p class="text-slate-300 mt-0.5">Arrume.</p>
+                </div>
+                <div class="rounded-xl bg-slate-950/70 border border-white/5 p-2.5 text-xs">
+                  <span class="font-bold text-amber-300">4. Ligado sem uso</span>
+                  <p class="text-slate-300 mt-0.5">Desligue.</p>
+                </div>
+                <div class="rounded-xl bg-slate-950/70 border border-white/5 p-2.5 text-xs">
+                  <span class="font-bold text-amber-300">5. Em ordem</span>
+                  <p class="text-slate-300 mt-0.5">Não bagunce.</p>
+                </div>
+              </div>
+
+              <!-- Texto original exato preservado -->
+              <div class="exact-copy rounded-2xl bg-slate-950/75 border border-white/10 p-4 text-sm text-slate-200 leading-relaxed">- Organização do ambiente de serviço, tanto na House Mix (Nave da Comunicação), quanto na Live Mix (Sala de Vídeo): =&gt; 
+
+Se encontrou sujo, limpe.
+Se encontrou desorganizado, organize.
+Se encontrou fora do lugar, arrume.
+Se encontrou ligado e não será mais usado, desligue.
+Se encontrou em ordem, não bagunce.</div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- 2. ORDEM DE LIGA E DESLIGA DOS EQUIPAMENTOS DA HOUSE MIX -->
+      <article class="accordion-item reveal-item rounded-3xl border border-white/10 bg-slate-900/90 overflow-hidden shadow-lg" data-open="true">
+        <button type="button" class="accordion-trigger w-full flex items-center justify-between gap-4 p-5 sm:p-6 text-left hover:bg-white/[0.02] transition">
+          <div class="flex items-start sm:items-center gap-3.5 min-w-0">
+            <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-orange-500/15 text-xl border border-orange-400/25">
+              ⚡🎚️
+            </div>
+            <div class="min-w-0">
+              <span class="text-[11px] font-bold uppercase tracking-wider text-orange-400">Orientação 02 • Sequência Operacional</span>
+              <h3 class="text-base sm:text-lg font-extrabold text-white mt-0.5">Ordem de liga e desliga dos equipamentos da House Mix</h3>
+            </div>
+          </div>
+          <span class="accordion-chevron text-slate-400 text-lg shrink-0">⌄</span>
+        </button>
+
+        <div class="accordion-panel">
+          <div class="accordion-inner">
+            <div class="px-5 sm:px-6 pb-6 pt-2 border-t border-white/5 space-y-5">
+
+              <!-- Checklist interativo de apoio visual (não altera o texto oficial abaixo) -->
+              <div class="rounded-2xl border border-amber-400/20 bg-slate-950/60 p-4">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                  <span class="text-xs font-extrabold uppercase tracking-wider text-amber-300">
+                    ✅ Checklist Interativo de Apoio (Teste na tela)
+                  </span>
+                  <button
+                    type="button"
+                    id="reset-checklist-btn"
+                    class="rounded-lg border border-white/10 bg-white/5 px-2.5 py-1 text-[11px] font-semibold text-slate-300 hover:bg-white/10 transition"
+                  >
+                    Limpar marcações
+                  </button>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  <!-- Início do serviço -->
+                  <div class="rounded-xl border border-white/10 bg-slate-900/80 p-3.5">
+                    <div class="flex items-center justify-between mb-2.5">
+                      <span class="text-xs font-extrabold text-emerald-300 uppercase">🟢 No início do serviço</span>
+                      <span id="start-progress" class="text-[11px] font-bold text-slate-400">0/10</span>
+                    </div>
+                    <ul id="checklist-start" class="space-y-1.5 text-xs text-slate-200">
+                      <li><label class="flex items-start gap-2 cursor-pointer"><input type="checkbox" class="mt-0.5 accent-amber-400 chk-start" /><span>Ligar os disjuntores que não estão com fita;</span></label></li>
+                      <li><label class="flex items-start gap-2 cursor-pointer"><input type="checkbox" class="mt-0.5 accent-amber-400 chk-start" /><span>Ligar o no-break;</span></label></li>
+                      <li><label class="flex items-start gap-2 cursor-pointer"><input type="checkbox" class="mt-0.5 accent-amber-400 chk-start" /><span>Ligar os computadores e programas;</span></label></li>
+                      <li><label class="flex items-start gap-2 cursor-pointer"><input type="checkbox" class="mt-0.5 accent-amber-400 chk-start" /><span>Instalar a câmera fixa;</span></label></li>
+                      <li><label class="flex items-start gap-2 cursor-pointer"><input type="checkbox" class="mt-0.5 accent-amber-400 chk-start" /><span>Verificar a carga das pilhas e disponibilizar para a Música;</span></label></li>
+                      <li><label class="flex items-start gap-2 cursor-pointer"><input type="checkbox" class="mt-0.5 accent-amber-400 chk-start" /><span>Conferir as pilhas do microfone branco e carga dos demais microfones;</span></label></li>
+                      <li><label class="flex items-start gap-2 cursor-pointer"><input type="checkbox" class="mt-0.5 accent-amber-400 chk-start" /><span>Ajustar as cadeiras;</span></label></li>
+                      <li><label class="flex items-start gap-2 cursor-pointer"><input type="checkbox" class="mt-0.5 accent-amber-400 chk-start" /><span>Verificar seu smartphone para as fotos e vídeos do culto;</span></label></li>
+                      <li><label class="flex items-start gap-2 cursor-pointer"><input type="checkbox" class="mt-0.5 accent-amber-400 chk-start" /><span>Organizar seu local de serviço;</span></label></li>
+                      <li><label class="flex items-start gap-2 cursor-pointer"><input type="checkbox" class="mt-0.5 accent-amber-400 chk-start" /><span>Verificar se está tudo em ordem para o início do serviço.</span></label></li>
+                    </ul>
+                  </div>
+
+                  <!-- Fim do serviço -->
+                  <div class="rounded-xl border border-white/10 bg-slate-900/80 p-3.5">
+                    <div class="flex items-center justify-between mb-2.5">
+                      <span class="text-xs font-extrabold text-rose-300 uppercase">🔴 No fim do serviço</span>
+                      <span id="end-progress" class="text-[11px] font-bold text-slate-400">0/10</span>
+                    </div>
+                    <ul id="checklist-end" class="space-y-1.5 text-xs text-slate-200">
+                      <li><label class="flex items-start gap-2 cursor-pointer"><input type="checkbox" class="mt-0.5 accent-amber-400 chk-end" /><span>Zerar o volume da master;</span></label></li>
+                      <li><label class="flex items-start gap-2 cursor-pointer"><input type="checkbox" class="mt-0.5 accent-amber-400 chk-end" /><span>Desligar os computadores e programas;</span></label></li>
+                      <li><label class="flex items-start gap-2 cursor-pointer"><input type="checkbox" class="mt-0.5 accent-amber-400 chk-end" /><span>Desinstalar e guardar a câmera fixa na caixa acolchoada e com tampa na lente</span></label></li>
+                      <li><label class="flex items-start gap-2 cursor-pointer"><input type="checkbox" class="mt-0.5 accent-amber-400 chk-end" /><span>Desligar o no-break;</span></label></li>
+                      <li><label class="flex items-start gap-2 cursor-pointer"><input type="checkbox" class="mt-0.5 accent-amber-400 chk-end" /><span>Desligar os disjuntores que não estão com fita;</span></label></li>
+                      <li><label class="flex items-start gap-2 cursor-pointer"><input type="checkbox" class="mt-0.5 accent-amber-400 chk-end" /><span>Recolher as pilhas usadas e colocar para carregar;</span></label></li>
+                      <li><label class="flex items-start gap-2 cursor-pointer"><input type="checkbox" class="mt-0.5 accent-amber-400 chk-end" /><span>Ajustar as cadeiras;</span></label></li>
+                      <li><label class="flex items-start gap-2 cursor-pointer"><input type="checkbox" class="mt-0.5 accent-amber-400 chk-end" /><span>Subir as fotos e vídeos para o Drive;</span></label></li>
+                      <li><label class="flex items-start gap-2 cursor-pointer"><input type="checkbox" class="mt-0.5 accent-amber-400 chk-end" /><span>Organizar seu local de serviço;</span></label></li>
+                      <li><label class="flex items-start gap-2 cursor-pointer"><input type="checkbox" class="mt-0.5 accent-amber-400 chk-end" /><span>Verificar se está tudo em ordem para o fim do serviço.</span></label></li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Texto original exato preservado -->
+              <div class="exact-copy rounded-2xl bg-slate-950/75 border border-white/10 p-4 text-sm text-slate-200 leading-relaxed">- Ordem de liga e desliga dos equipamentos da House Mix =&gt;
+
+No início do serviço:
+Ligar os disjuntores que não estão com fita;
+Ligar o no-break;
+Ligar os computadores e programas;
+Instalar a câmera fixa;
+Verificar a carga das pilhas e disponibilizar para a Música;
+Conferir as pilhas do microfone branco e carga dos demais microfones;
+Ajustar as cadeiras;
+Verificar seu smartphone para as fotos e vídeos do culto;
+Organizar seu local de serviço;
+Verificar se está tudo em ordem para o início do serviço.
+
+No fim do serviço:
+Zerar o volume da master;
+Desligar os computadores e programas;
+Desinstalar e guardar a câmera fixa na caixa acolchoada e com tampa na lente
+Desligar o no-break;
+Desligar os disjuntores que não estão com fita;
+Recolher as pilhas usadas e colocar para carregar;
+Ajustar as cadeiras;
+Subir as fotos e vídeos para o Drive;
+Organizar seu local de serviço;
+Verificar se está tudo em ordem para o fim do serviço.</div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- 3. MANUTENÇÃO DOS EQUIPAMENTOS -->
+      <article class="accordion-item reveal-item rounded-3xl border border-white/10 bg-slate-900/90 overflow-hidden shadow-lg" data-open="false">
+        <button type="button" class="accordion-trigger w-full flex items-center justify-between gap-4 p-5 sm:p-6 text-left hover:bg-white/[0.02] transition">
+          <div class="flex items-start sm:items-center gap-3.5 min-w-0">
+            <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-sky-500/15 text-xl border border-sky-400/25">
+              🛠️📡
+            </div>
+            <div class="min-w-0">
+              <span class="text-[11px] font-bold uppercase tracking-wider text-sky-400">Orientação 03 • Cuidado & Transparência</span>
+              <h3 class="text-base sm:text-lg font-extrabold text-white mt-0.5">Manutenção dos Equipamentos</h3>
+            </div>
+          </div>
+          <span class="accordion-chevron text-slate-400 text-lg shrink-0">⌄</span>
+        </button>
+
+        <div class="accordion-panel">
+          <div class="accordion-inner">
+            <div class="px-5 sm:px-6 pb-6 pt-3 border-t border-white/5">
+              <div class="exact-copy rounded-2xl bg-slate-950/75 border border-white/10 p-4 text-sm text-slate-200 leading-relaxed">Manutenção dos Equipamentos =&gt;
+
+Somos responsáveis pelos equipamentos que utilizamos. O ideal é que não ocorra, mas sabemos que acidentes ou problemas podem acontecer com os equipamentos e caso aconteçam, pedimos que a liderança seja imediatamente informada sobre defeitos ou quebras para avaliação de conserto ou substituição.</div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- 4. CONVERSAÇÃO NA HOUSE MIX -->
+      <article class="accordion-item reveal-item rounded-3xl border border-white/10 bg-slate-900/90 overflow-hidden shadow-lg" data-open="false">
+        <button type="button" class="accordion-trigger w-full flex items-center justify-between gap-4 p-5 sm:p-6 text-left hover:bg-white/[0.02] transition">
+          <div class="flex items-start sm:items-center gap-3.5 min-w-0">
+            <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-teal-500/15 text-xl border border-teal-400/25">
+              🎙️🤫
+            </div>
+            <div class="min-w-0">
+              <span class="text-[11px] font-bold uppercase tracking-wider text-teal-400">Orientação 04 • Foco & Ambiente Espiritual</span>
+              <h3 class="text-base sm:text-lg font-extrabold text-white mt-0.5">Conversação na House Mix</h3>
+            </div>
+          </div>
+          <span class="accordion-chevron text-slate-400 text-lg shrink-0">⌄</span>
+        </button>
+
+        <div class="accordion-panel">
+          <div class="accordion-inner">
+            <div class="px-5 sm:px-6 pb-6 pt-3 border-t border-white/5">
+              <div class="exact-copy rounded-2xl bg-slate-950/75 border border-white/10 p-4 text-sm text-slate-200 leading-relaxed">- Conversação na House Mix =&gt; 
+
+Nossa interação no momento do serviço é saudável e necessária, e temos um ambiente de serviço muito leve e alegre. Mas devemos ter o cuidado com o volume das conversas e se de fato são necessárias. O momento do culto é muito espiritual e devemos estar o tempo todo atentos, tanto ao nosso serviço quanto ao ambiente do culto. Devemos dosar o volume e a intensidade das conversas paralelas.</div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- 5. BANCADA DA CÂMERA FIXA -->
+      <article class="accordion-item reveal-item rounded-3xl border border-white/10 bg-slate-900/90 overflow-hidden shadow-lg" data-open="false">
+        <button type="button" class="accordion-trigger w-full flex items-center justify-between gap-4 p-5 sm:p-6 text-left hover:bg-white/[0.02] transition">
+          <div class="flex items-start sm:items-center gap-3.5 min-w-0">
+            <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-red-500/15 text-xl border border-red-400/25">
+              📷🛡️
+            </div>
+            <div class="min-w-0">
+              <span class="text-[11px] font-bold uppercase tracking-wider text-red-400">Orientação 05 • Segurança & Louvor</span>
+              <h3 class="text-base sm:text-lg font-extrabold text-white mt-0.5">Bancada da Câmera fixa</h3>
+            </div>
+          </div>
+          <span class="accordion-chevron text-slate-400 text-lg shrink-0">⌄</span>
+        </button>
+
+        <div class="accordion-panel">
+          <div class="accordion-inner">
+            <div class="px-5 sm:px-6 pb-6 pt-3 border-t border-white/5">
+              <div class="exact-copy rounded-2xl bg-slate-950/75 border border-white/10 p-4 text-sm text-slate-200 leading-relaxed">- Bancada da Câmera fixa =&gt; 
+
+Nunca, em hipótese alguma, pule da bancada do tripé da câmera para dentro da House Mix. Além de ser um risco para você, se torna um risco para os outros. 
+
+A bancada do tripé da câmera é de uso exclusivo para esta função, não sendo permitido sentar ou deixar itens pessoais sobre a mesa. Vamos manter essa área sempre livre e organizada. Todos tem autorização para orientar (com amor) a irmãos que não fazem parte da Comunicação, caso uma situação desse tipo aconteça.
+
+Da mesma forma, não pule das escadas de acesso ou de qualquer outro lugar. Se for pra pular, vamos pular no piso firme em louvor, alegria e adoração ao Senhor!</div>
+            </div>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- ENCERRAMENTO (TEMPO DE AVANÇAR) + ASSINATURA DOS LÍDERES -->
+    <section id="assinatura" class="reveal-item rounded-3xl border border-amber-400/25 bg-gradient-to-br from-slate-900 via-slate-900 to-amber-950/25 p-5 sm:p-8 shadow-2xl">
+      <!-- Texto final integral preservado -->
+      <div class="exact-copy text-sm sm:text-base leading-relaxed text-slate-100 space-y-4">Estamos crescendo e avançando a olhos vistos. Para honra e glória do Senhor, a palavra profética do Tempo de Avançar se cumpriu na Comunicação. Vamos juntos, celebrar a chegada e a expectativa de um novo ano, cheio da unção e das capacitações que o Senhor nos dará!
+
+Esperamos vocês no dia 19/12/2026, a partir das 17hs!</div>
+
+      <div class="mt-7 pt-6 border-t border-white/10 flex flex-col sm:flex-row items-center gap-5 sm:gap-6">
+        <!-- Espaço para foto dos líderes sem alterar rostos -->
+        <div class="relative shrink-0">
+          <div class="h-36 w-44 sm:h-52 sm:w-40 rounded-3xl border-2 border-amber-400/50 bg-slate-950 overflow-hidden shadow-lg">
+            <img
+              src="foto_liderescomunicacao.jpg"
+              alt="Dcs. Luís Fernando e Isabel"
+              class="h-full w-full object-cover object-top"
+              onerror="this.style.display='none'; document.getElementById('leaders-fallback').classList.remove('hidden');"
+            />
+            <div id="leaders-fallback" class="hidden h-full w-full flex flex-col items-center justify-center p-2 text-center bg-gradient-to-br from-slate-800 to-slate-950">
+              <span class="text-2xl">🦁💛</span>
+              <span class="text-[10px] font-bold text-amber-300 mt-1">Dcs. Luís Fernando & Isabel</span>
+            </div>
+          </div>
+          <span class="absolute -bottom-2 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-amber-400 px-2.5 py-0.5 text-[10px] font-extrabold text-slate-950 shadow">
+            Liderança
+          </span>
+        </div>
+
+        <!-- Assinatura original preservada -->
+        <div class="text-center sm:text-left">
+          <div class="exact-copy text-sm sm:text-base font-bold text-white leading-snug">Dcs. Luís Fernando e Isabel
+Líderes do Ministério de Comunicação
+Projeto Vida Nova
+Igreja Cara de Leão do Recreio</div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    // 1. Barra de progresso de leitura no topo da página
+    (function initScrollProgress() {
+      const bar = document.getElementById('scroll-progress');
+      if (!bar) return;
+
+      const updateProgress = () => {
+        const scrollTop = window.scrollY || document.documentElement.scrollTop;
+        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        const pct = docHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)) : 0;
+        bar.style.width = pct + '%';
+      };
+
+      window.addEventListener('scroll', updateProgress, { passive: true });
+      updateProgress();
+    })();
+
+    // 2. Revelação suave dos elementos ao rolar a tela (IntersectionObserver)
+    (function initScrollReveal() {
+      const items = document.querySelectorAll('.reveal-item');
+      if (!items.length) return;
+
+      if (!('IntersectionObserver' in window)) {
+        items.forEach(el => el.classList.add('is-visible'));
+        return;
+      }
+
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              observer.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.08, rootMargin: '0px 0px -30px 0px' }
+      );
+
+      items.forEach((el) => observer.observe(el));
+    })();
+
+    // 3. Contador regressivo para 19/12/2026 às 17h00 (horário de Brasília -03:00)
+    (function initCountdown() {
+      const targetDate = new Date('2026-12-19T17:00:00-03:00').getTime();
+      const elDays = document.getElementById('cd-days');
+      const elHours = document.getElementById('cd-hours');
+      const elMins = document.getElementById('cd-mins');
+      const elSecs = document.getElementById('cd-secs');
+      const elCaption = document.getElementById('countdown-caption');
+
+      if (!elDays || !elHours || !elMins || !elSecs) return;
+
+      const pad = (n) => String(Math.max(0, n)).padStart(2, '0');
+
+      const tick = () => {
+        const now = Date.now();
+        const diff = targetDate - now;
+
+        if (diff <= 0) {
+          elDays.textContent = '00';
+          elHours.textContent = '00';
+          elMins.textContent = '00';
+          elSecs.textContent = '00';
+          if (elCaption) elCaption.textContent = 'É hoje! Nossa ConfraCom Cara de Leão começou!';
+          return;
+        }
+
+        const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+        const mins = Math.floor((diff / (1000 * 60)) % 60);
+        const secs = Math.floor((diff / 1000) % 60);
+
+        elDays.textContent = pad(days);
+        elHours.textContent = pad(hours);
+        elMins.textContent = pad(mins);
+        elSecs.textContent = pad(secs);
+
+        if (elCaption) {
+          elCaption.textContent = `Contagem regressiva para sábado, 19/12/2026 às 17hs`;
+        }
+      };
+
+      tick();
+      setInterval(tick, 1000);
+    })();
+
+    // 4. Acordeões (sanfonas) + botões Abrir todos / Recolher todos
+    (function initAccordions() {
+      const items = document.querySelectorAll('.accordion-item');
+      const openAllBtn = document.getElementById('expand-all-btn');
+      const closeAllBtn = document.getElementById('collapse-all-btn');
+
+      items.forEach((item) => {
+        const trigger = item.querySelector('.accordion-trigger');
+        if (!trigger) return;
+
+        trigger.addEventListener('click', () => {
+          const isOpen = item.getAttribute('data-open') === 'true';
+          item.setAttribute('data-open', String(!isOpen));
+        });
+      });
+
+      if (openAllBtn) {
+        openAllBtn.addEventListener('click', () => {
+          items.forEach((item) => item.setAttribute('data-open', 'true'));
+        });
+      }
+
+      if (closeAllBtn) {
+        closeAllBtn.addEventListener('click', () => {
+          items.forEach((item) => item.setAttribute('data-open', 'false'));
+        });
+      }
+    })();
+
+    // 5. Progresso visual do checklist interativo de início e fim do serviço
+    (function initChecklistProgress() {
+      const startChecks = document.querySelectorAll('.chk-start');
+      const endChecks = document.querySelectorAll('.chk-end');
+      const startLabel = document.getElementById('start-progress');
+      const endLabel = document.getElementById('end-progress');
+      const resetBtn = document.getElementById('reset-checklist-btn');
+
+      const updateCounts = () => {
+        const startChecked = Array.from(startChecks).filter(c => c.checked).length;
+        const endChecked = Array.from(endChecks).filter(c => c.checked).length;
+
+        if (startLabel) startLabel.textContent = `${startChecked}/${startChecks.length}`;
+        if (endLabel) endLabel.textContent = `${endChecked}/${endChecks.length}`;
+
+        startChecks.forEach((chk) => {
+          const span = chk.nextElementSibling;
+          if (span) span.classList.toggle('line-through', chk.checked);
+          if (span) span.classList.toggle('text-slate-400', chk.checked);
+        });
+
+        endChecks.forEach((chk) => {
+          const span = chk.nextElementSibling;
+          if (span) span.classList.toggle('line-through', chk.checked);
+          if (span) span.classList.toggle('text-slate-400', chk.checked);
+        });
+      };
+
+      startChecks.forEach(c => c.addEventListener('change', updateCounts));
+      endChecks.forEach(c => c.addEventListener('change', updateCounts));
+
+      if (resetBtn) {
+        resetBtn.addEventListener('click', () => {
+          startChecks.forEach(c => { c.checked = false; });
+          endChecks.forEach(c => { c.checked = false; });
+          updateCounts();
+        });
+      }
+
+      updateCounts();
+    })();
+
+    // 6. Copiar texto do convite sem usar alert()
+    (function initCopyInvite() {
+      const btn = document.getElementById('copy-invite-btn');
+      const label = document.getElementById('copy-invite-label');
+      const source = document.getElementById('invite-original-text');
+      const toast = document.getElementById('toast-msg');
+
+      if (!btn || !source) return;
+
+      const showToast = (msg) => {
+        if (!toast) return;
+        toast.textContent = msg;
+        toast.classList.remove('hidden');
+        setTimeout(() => {
+          toast.classList.add('hidden');
+        }, 3200);
+      };
+
+      btn.addEventListener('click', () => {
+        const textToCopy = source.innerText;
+
+        try {
+          const tempArea = document.createElement('textarea');
+          tempArea.value = textToCopy;
+          tempArea.setAttribute('readonly', '');
+          tempArea.style.position = 'fixed';
+          tempArea.style.left = '-9999px';
+          document.body.appendChild(tempArea);
+          tempArea.select();
+          const ok = document.execCommand('copy');
+          document.body.removeChild(tempArea);
+
+          if (ok) {
+            if (label) label.textContent = 'Copiado!';
+            showToast('Texto do convite copiado para a área de transferência.');
+            setTimeout(() => {
+              if (label) label.textContent = 'Copiar texto do convite';
+            }, 2200);
+          } else {
+            showToast('Não foi possível copiar automaticamente neste navegador.');
+          }
+        } catch (err) {
+          showToast('Não foi possível copiar automaticamente neste navegador.');
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
