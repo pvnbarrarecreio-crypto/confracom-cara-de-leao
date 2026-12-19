@@ -176,7 +176,7 @@
         <div class="inline-flex flex-wrap items-center justify-center gap-2 rounded-full border border-amber-400/35 bg-amber-500/10 px-4 py-1.5 text-xs sm:text-sm font-semibold text-amber-300 pulse-glow mb-6">
           <span>📅 19/12/2026</span>
           <span class="text-amber-500/60">•</span>
-          <span>⏰ A partir das 17hs</span>
+          <span>⏰ Início às 18hs</span>
           <span class="text-amber-500/60">•</span>
           <span>🏛️ Igreja Cara de Leão do Recreio</span>
         </div>
@@ -227,7 +227,7 @@
           Comunhão, alinhamento, oração, descontração, Amigo-Chocolate e aquele combo de pizzas da Piaui para celebrar com o nosso Time e familiares!
         </p>
 
-        <!-- Contador regressivo até 19/12/2026 às 17h -->
+        <!-- Contador regressivo até 19/12/2026 às 18hs -->
         <div id="countdown-box" class="mt-6 grid grid-cols-4 gap-2 sm:gap-3 w-full max-w-md">
           <div class="rounded-2xl border border-white/10 bg-slate-950/80 p-2.5 sm:p-3">
             <div id="cd-days" class="text-xl sm:text-2xl font-black text-amber-400">--</div>
@@ -294,7 +294,7 @@
       <!-- Texto base da convocação preservado palavra por palavra -->
       <div id="invite-original-text" class="exact-copy mt-5 rounded-2xl border border-white/5 bg-slate-950/60 p-4 sm:p-6 text-sm sm:text-base leading-relaxed text-slate-200 space-y-4">Nossa confraternização (ConfraCom Cara de Leão) está chegando!
 
-E será no dia 19/12, com início às 17hs, na nossa igreja. O evento será aberto a todo o Time de Comunicação e seus familiares.
+E será no dia 19/12, com início às 18hs, na nossa igreja. O evento será aberto a todo o Time de Comunicação e seus familiares.
 
 Será o nosso momento de comunhão, alinhamento, oração e descontração. Teremos também o nosso Amigo-Chocolate, onde trocaremos chocolates de presente de fim de ano.
 
@@ -586,7 +586,7 @@ Da mesma forma, não pule das escadas de acesso ou de qualquer outro lugar. Se f
       <!-- Texto final integral preservado -->
       <div class="exact-copy text-sm sm:text-base leading-relaxed text-slate-100 space-y-4">Estamos crescendo e avançando a olhos vistos. Para honra e glória do Senhor, a palavra profética do Tempo de Avançar se cumpriu na Comunicação. Vamos juntos, celebrar a chegada e a expectativa de um novo ano, cheio da unção e das capacitações que o Senhor nos dará!
 
-Esperamos vocês no dia 19/12/2026, a partir das 17hs!</div>
+Esperamos vocês no dia 19/12/2026, a partir das 18hs!</div>
 
       <div class="mt-7 pt-6 border-t border-white/10 flex flex-col sm:flex-row items-center gap-5 sm:gap-6">
         <!-- Espaço para foto dos líderes sem alterar rostos -->
@@ -662,9 +662,9 @@ Igreja Cara de Leão do Recreio</div>
       items.forEach((el) => observer.observe(el));
     })();
 
-    // 3. Contador regressivo para 19/12/2026 às 17h00 (horário de Brasília -03:00)
+    // 3. Contador regressivo para 19/12/2026 às 18h00 (horário de Brasília -03:00)
     (function initCountdown() {
-      const targetDate = new Date('2026-12-19T17:00:00-03:00').getTime();
+      const targetDate = new Date('2026-12-19T18:00:00-03:00').getTime();
       const elDays = document.getElementById('cd-days');
       const elHours = document.getElementById('cd-hours');
       const elMins = document.getElementById('cd-mins');
